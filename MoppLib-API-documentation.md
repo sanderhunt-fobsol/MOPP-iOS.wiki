@@ -74,7 +74,7 @@ MoppLibManager.h, @interface MoppLibManager
 #### Return value
 None
 #### Remarks
-Preliminary setup for MoppLib. Digidocpp is configured and initialized. STL certificates cache is updated.
+Preliminary setup for MoppLib. Digidocpp is configured and initialized. TLS certificates cache is updated.
 > This method should be called before any other API call
 
 
