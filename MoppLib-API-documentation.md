@@ -4,7 +4,7 @@
         * [moppLibVersion](#manager_mopplibversion)
         * [libdigidocppVersion](#manager_digidocversion)
     * [_Container Actions_](#container_actions)
-        * [openContainer](#container_actions_get_container)
+        * [openContainer](#container_actions_open_container)
         * [createContainer](#container_actions_create_container)
         * [addDataFilesToContainer](#container_actions_add_file)
         * [removeDataFileFromContainer](#container_actions_remove_file)
@@ -80,12 +80,12 @@ Preliminary setup for MoppLib. Digidocpp is configured and initialized. TLS cert
 
 
 <br><a name="manager_mopplibversion"></a></br>
-## getMoppLibVersion
+## moppLibVersion
 
 MoppLibManager.h, @interface MoppLibManager
 #### Syntax
 ```objectivec
-- (NSString *)getMoppLibVersion;
+- (NSString *)moppLibVersion;
 ```
 #### Parameters
 None
@@ -100,12 +100,12 @@ This method returns textual representation of MoppLib version
 
 <br><a name="manager_digidocversion"></a></br>
 <a name="manager_digidocversion"/>
-## digidocVersion
+## libdigidocppVersion
 
 MoppLibManager.h, @interface MoppLibManager
 #### Syntax
 ```objectivec
-- (NSString *)digidocVersion;
+- (NSString *)libdigidocppVersion;
 ```
 #### Parameters
 None
@@ -127,13 +127,13 @@ Signed container actions:
 
 
 
-<br><a name="container_actions_get_container"></a></br>
-## getContainer
+<br><a name="container_actions_open_container"></a></br>
+## openContainer
 
 MoppLibContainerActions.h, @interface MoppLibContainerActions
 #### Syntax
 ```objectivec
-- (void)getContainerWithPath:(NSString *)containerPath success:(ContainerBlock)success failure:(FailureBlock)failure;
+- (void)openContainerWithPath:(NSString *)containerPath success:(ContainerBlock)success failure:(FailureBlock)failure;
 ```
 #### Parameters
 | Parameter | Type | Description
@@ -285,14 +285,13 @@ This method extracts data file from the container and saves it to the specified 
 MoppLibContainerActions.h, @interface MoppLibContainerActions
 #### Syntax
 ```objectivec
-- (void)addSignature:(NSString *)containerPath withPin2:(NSString*)pin2 controller:(UIViewController *)controller success:(void(^)(MoppLibContainer *container, BOOL signatureWasAdded))success failure:(FailureBlock)failure;
+- (void)addSignature:(NSString *)containerPath withPin2:(NSString*)pin2 success:(void(^)(MoppLibContainer *container, BOOL signatureWasAdded))success failure:(FailureBlock)failure;
 ```
 #### Parameters
 | Parameter | Type | Description
 | ------ | ------ | ----
 | containerPath | ```NSString*``` | File path to existing container
 | pin2 | ```NSString*``` | PIN2 code
-| controller | ```UIViewController*``` | View controller of which this operation is working on behalf of
 | success | ```void(^)(MoppLibContainer *container, BOOL signatureWasAdded)``` | Returns ```MoppLibContainer``` as a parameter; signatureWasAdded indicates whether signature was added
 | failure | [```FailureBlock```](#constants_blocks) | Called when adding signature to container fails;
 #### Return value
@@ -312,12 +311,11 @@ ID-card actions
 MoppLibCardActions.h, @interface MoppLibCardActions
 #### Syntax
 ```objectivec
-+ (void)minimalCardPersonalDataWithViewController:(UIViewController *)controller success:(PersonalDataBlock)success failure:(FailureBlock)failure;
++ (void)minimalCardPersonalDataWithSuccess:(PersonalDataBlock)success failure:(FailureBlock)failure;
 ```
 #### Parameters
 | Parameter | Type | Description
 | ------ | ------ | ----
-| controller | ```UIViewController*``` | View controller of which this operation is working on behalf of
 | success | [```PersonalDataBlock```](#constants_blocks) | Called when minimal card personal data is received successfully
 | failure | [```FailureBlock```](#constants_blocks) | Called when receiving minimal card personal data fails
 #### Return value
@@ -332,12 +330,11 @@ This method receives minimal card personal data
 MoppLibCardActions.h, @interface MoppLibCardActions
 #### Syntax
 ```objectivec
-+ (void)cardPersonalDataWithViewController:(UIViewController *)controller success:(PersonalDataBlock)success failure:(FailureBlock)failure;
++ (void)cardPersonalDataWithSuccess:(PersonalDataBlock)success failure:(FailureBlock)failure;
 ```
 #### Parameters
 | Parameter | Type | Description
 | ------ | ------ | ----
-| controller | ```UIViewController*``` | View controller of which this operation is working on behalf of
 | success | [```PersonalDataBlock```](#constants_blocks) | Called when receiving card personal data succeeds
 | failure | [```FailureBlock```](#constants_blocks) | Called when receiving card personal data fails
 #### Return value
@@ -382,16 +379,15 @@ None
 This method checks if card is inserted into the reader
 
 <br><a name="card_actions_signingcert"></a></br>
-## signingCert
+## signingCertificate
 MoppLibCardActions.h, @interface MoppLibCardActions
 #### Syntax
 ```objectivec
-+ (void)signingCertWithViewController:(UIViewController *)controller success:(CertDataBlock)success failure:(FailureBlock)failure;
++ (void)signingCertificateWithSuccess:(CertDataBlock)success failure:(FailureBlock)failure;
 ```
 #### Parameters
 | Parameter | Type | Description
 | ------ | ------ | ----
-| controller | ```UIViewController*``` | View controller this method is acting on behalf
 | success | [```CertDataBlock```](#constants_blocks) | Called when information about signing certificate is successfully received
 | failure | [```FailureBlock```](#constants_blocks) | Called when receiving information about signing certificate fails
 #### Return value
@@ -402,16 +398,15 @@ This method provides information about signing certificate
 
 
 <br><a name="card_actions_authenticationcert"></a></br>
-## authenticationCert
+## authenticationCertificate
 MoppLibCardActions.h, @interface MoppLibCardActions
 #### Syntax
 ```objectivec
-+ (void)authenticationCertWithViewController:(UIViewController *)controller success:(CertDataBlock)success failure:(FailureBlock)failure;
++ (void)authenticationCertificateWithSuccess:(CertDataBlock)success failure:(FailureBlock)failure;
 ```
 #### Parameters
 | Parameter | Type | Description
 | ------ | ------ | ----
-| controller | ```UIViewController*``` | View controller this method is acting on behalf
 | success | [```CertDataBlock```](#constants_blocks) | Called when information about authentication certificate is successfully received
 | failure | [```FailureBlock```](#constants_blocks) | Called when receiving information about authentication certificate fails
 #### Return value
@@ -426,12 +421,11 @@ This method provides information about authentication certificate
 MoppLibCardActions.h, @interface MoppLibCardActions
 #### Syntax
 ```objectivec
-+ (void)pin1RetryCountWithViewController:(UIViewController *)controller success:(void (^)(NSNumber *))success failure:(FailureBlock)failure;
++ (void)pin1RetryCountWithSuccess:(void (^)(NSNumber *))success failure:(FailureBlock)failure;
 ```
 #### Parameters
 | Parameter | Type | Description
 | ------ | ------ | ----
-| controller | ```UIViewController*``` | View controller this method is acting on behalf
 | success | (void (^)(NSNumber *)) | Success block returning PIN1 retry count as NSNumber
 | failure | [```FailureBlock```](#constants_blocks) | Called when something went wrong requesting PIN1 retry count
 #### Return value
@@ -445,12 +439,11 @@ This method provides number of PIN1 attempts left before PIN1 is blocked.
 MoppLibCardActions.h, @interface MoppLibCardActions
 #### Syntax
 ```objectivec
-+ (void)pin1RetryCountWithViewController:(UIViewController *)controller success:(void (^)(NSNumber *))success failure:(FailureBlock)failure;
++ (void)pin1RetryCountWithSuccess:(void (^)(NSNumber *))success failure:(FailureBlock)failure;
 ```
 #### Parameters
 | Parameter | Type | Description
 | ------ | ------ | ----
-| controller | ```UIViewController*``` | View controller this method is acting on behalf
 | success | (void (^)(NSNumber *)) | Success block returning PIN2 retry count as NSNumber
 | failure | [```FailureBlock```](#constants_blocks) | Called when something went wrong requesting PIN2 retry count
 #### Return value
@@ -465,12 +458,11 @@ This method provides number of PIN2 attempts left before PIN2 is blocked.
 MoppLibCardActions.h, @interface MoppLibCardActions
 #### Syntax
 ```objectivec
-+ (void)pukRetryCountWithViewController:(UIViewController *)controller success:(void (^)(NSNumber *))success failure:(FailureBlock)failure;
++ (void)pukRetryCountWithSuccess:(void (^)(NSNumber *))success failure:(FailureBlock)failure;
 ```
 #### Parameters
 | Parameter | Type | Description
 | ------ | ------ | ----
-| controller | ```UIViewController*``` | View controller this method is acting on behalf
 | success | ```void (^)(NSNumber *)``` | Success block returning PUK retry count as NSNumber
 | failure | [```FailureBlock```](#constants_blocks) | Called when something went wrong requesting PUK retry count
 #### Return value
@@ -488,14 +480,13 @@ This method provides number of PUK attempts left before PUK is blocked.
 MoppLinPinActions.h, @interface MoppLinPinActions
 #### Syntax
 ```objectivec
-+ (void)changePukTo:(NSString *)newPuk withOldPuk:(NSString *)oldPuk viewController:(UIViewController *)controller success:(VoidBlock)success failure:(FailureBlock)failure;
++ (void)changePukTo:(NSString *)newPuk withOldPuk:(NSString *)oldPuk success:(VoidBlock)success failure:(FailureBlock)failure;
 ```
 #### Parameters
 | Parameter | Type | Description
 | ------ | ------ | ----
 | newPuk | ```NSString*``` | New PUK code
 | oldPuk | ```NSString*``` | Current PUK code
-| controller | ```UIViewController``` | View controller this method is acting on behalf
 | success | [```VoidBlock```](#constants_blocks) | Called when PUK is successfully changed to a new one
 | failure | [```FailureBlock```](#constants_blocks) | Called when something went wrong changing PUK code
 #### Return value
@@ -510,14 +501,13 @@ This method changes PUK code from old to new one
 MoppLinPinActions.h, @interface MoppLibPinActions
 #### Syntax
 ```objectivec
-+ (void)changePin1To:(NSString *)newPin1 withOldPin1:(NSString *)oldPin1 viewController:(UIViewController *)controller success:(VoidBlock)success failure:(FailureBlock)failure;
++ (void)changePin1To:(NSString *)newPin1 withOldPin1:(NSString *)oldPin1 success:(VoidBlock)success failure:(FailureBlock)failure;
 ```
 #### Parameters
 | Parameter | Type | Description
 | ------ | ------ | ----
 | newPin1 | ```NSString*``` | New PIN1 code
 | oldPin1 | ```NSString*``` | Old PIN1 code
-| controller | ```UIViewController``` | View controller this method is acting on behalf
 | success | [```VoidBlock```](#constants_blocks) | Called when PIN1 is changed successfully using PIN1
 | failure | [```FailureBlock```](#constants_blocks) | Called when something went wrong changing PIN1 code
 #### Return value
@@ -532,14 +522,13 @@ This method changes PIN1 code using old PIN1
 MoppLibPinActions.h, @interface MoppLibPinActions
 #### Syntax
 ```objectivec
-+ (void)changePin1To:(NSString *)newPin1 withPuk:(NSString *)puk viewController:(UIViewController *)controller success:(VoidBlock)success failure:(FailureBlock)failure;
++ (void)changePin1To:(NSString *)newPin1 withPuk:(NSString *)puk success:(VoidBlock)success failure:(FailureBlock)failure;
 ```
 #### Parameters
 | Parameter | Type | Description
 | ------ | ------ | ----
 | newPin1 | ```NSString*``` | New PIN1 code
 | puk | ```NSString*``` | PUK code
-| controller | ```UIViewController``` | View controller this method is acting on behalf
 | success | [```SuccessBlock```](#constants_blocks) | Called when PIN1 is successfully changed with PUK code
 | failure | [```FailureBlock```](#constants_blocks) | Called something went wrong changing PIN1 with PUK code
 #### Return value
@@ -554,14 +543,13 @@ This method changes PIN1 code using PUK code
 MoppLibPinActions.h, @interface MoppLibPinActions
 #### Syntax
 ```objectivec
-+ (void)changePin2To:(NSString *)newPin2 withOldPin2:(NSString *)oldPin2 viewController:(UIViewController *)controller success:(VoidBlock)success failure:(FailureBlock)failure;
++ (void)changePin2To:(NSString *)newPin2 withOldPin2:(NSString *)oldPin2 success:(VoidBlock)success failure:(FailureBlock)failure;
 ```
 #### Parameters
 | Parameter | Type | Description
 | ------ | ------ | ----
 | newPin2 | ```NSString*``` | New PIN2 code
 | oldPin2 | ```NSString*``` | Old PIN2 code
-| controller | ```UIViewController``` | View controller this method is acting on behalf
 | success | [```SuccessBlock```](#constants_blocks) | Called when PIN2 is successfully changed with PIN2 code
 | failure | [```FailureBlock```](#constants_blocks) | Called when something went wrong changing PIN2 code
 #### Return value
@@ -576,14 +564,13 @@ This method changes PIN2 code using old PIN2
 MoppLibPinActions.h, @interface MoppLibPinActions
 #### Syntax
 ```objectivec
-+ (void)changePin2To:(NSString *)newPin2 withPuk:(NSString *)puk viewController:(UIViewController *)controller success:(VoidBlock)success failure:(FailureBlock)failure;
++ (void)changePin2To:(NSString *)newPin2 withPuk:(NSString *)puk success:(VoidBlock)success failure:(FailureBlock)failure;
 ```
 #### Parameters
 | Parameter | Type | Description
 | ------ | ------ | ----
 | newPin1 | ```NSString*``` | New PIN1 code
 | puk | ```NSString*``` | PUK code
-| controller | ```UIViewController``` | View controller this method is acting on behalf
 | success | [```SuccessBlock```](#constants_blocks) | Called when PIN2 is successfully changed
 | failure | [```FailureBlock```](#constants_blocks) | Called when PIN2 changing failed
 #### Return value
@@ -598,14 +585,13 @@ This method changes PIN2 code using PUK code
 MoppLibPinActions.h, @interface MoppLibPinActions
 #### Syntax
 ```objectivec
-+ (void)unblockPin1WithPuk:(NSString *)puk newPin1:(NSString *)newPin1 viewController:(UIViewController *)controller success:(VoidBlock)success failure:(FailureBlock)failure;
++ (void)unblockPin1WithPuk:(NSString *)puk newPin1:(NSString *)newPin1 success:(VoidBlock)success failure:(FailureBlock)failure;
 ```
 #### Parameters
 | Parameter | Type | Description
 | ------ | ------ | ----
 | puk | ```NSString*``` | PUK code
 | newPin1 | ```NSString*``` | new PIN1 code
-| controller | ```UIViewController*``` | View controller this method is acting on behalf
 | success | [```SuccessBlock```](#constants_blocks) | Called when PIN1 code successfully unblocked
 | failure | [```FailureBlock```](#constants_blocks) | Called when PIN1 code unblocking fails
 #### Return value
@@ -620,102 +606,19 @@ This method unblocks PIN1 using PUK code
 MoppLibPinActions.h, @interface MoppLibPinActions
 #### Syntax
 ```objectivec
-+ (void)unblockPin2WithPuk:(NSString *)puk newPin2:(NSString *)newPin2 viewController:(UIViewController *)controller success:(VoidBlock)success failure:(FailureBlock)failure;
++ (void)unblockPin2WithPuk:(NSString *)puk newPin2:(NSString *)newPin2 success:(VoidBlock)success failure:(FailureBlock)failure;
 ```
 #### Parameters
 | Parameter | Type | Description
 | ------ | ------ | ----
 | puk | ```NSString*``` | PUK code
 | newPin2 | ```NSString*``` | New PIN2 code
-| controller | ```UIViewController*``` | View controller this method is acting on behalf
 | success | [```SuccessBlock```](#constants_blocks) | Called when PIN2 code successfully unblocked
 | failure | [```FailureBlock```](#constants_blocks) | Called when PIN2 code unblocking fails
 #### Return value
 None
 #### Remarks
 This method unblocks PIN2 code using PUK
-
-
-
-<br><a name="constants"></a></br>
-### <span style="color:#006EB5">Constants and types</span>
-
-<br><a name="constants_signature_status"></a></br>
-## enum MoppLibSignatureStatus
-MoppLibConstants.h
-#### Syntax
-```objectivec
-typedef NS_ENUM(int, MoppLibSignatureStatus)
-```
-#### Parameters
-| Name | Value | Description
-| ------ | ------ | ----
-| Valid | 0 | Signature is valid and equal to a handwritten signature
-| Warning | 1 | Signature is valid but has warnings. Container has a specific feature that usually has arisen accidentally when containers were created.
-| NonQSCD | 2 | The signature is not created by a QSCD
-| Invalid | 3 | Digital signature has been declared invalid
-| UnknownStatus | 4 | Programme was unable to check the validity of the signature at the given moment.
-
-
-<br><a name="constants_errorcode"></a></br>
-## enum MoppLibErrorCode
-MoppLibConstants.h
-#### Syntax
-```objectivec
-typedef NS_ENUM(NSUInteger, MoppLibErrorCode)
-```
-#### Entries
-| Name | Value | Description
-| ------ | ------ | ----
-| moppLibErrorReaderNotFound | 10001 | Reader is not connected to phone
-| moppLibErrorCardNotFound | 10002 | Reader is connected, but card is not detected
-| moppLibErrorCardVersionUnknown | 10003 | Unknown card version
-| moppLibErrorWrongPin | 10004 | Provided pin is wrong
-| moppLibErrorGeneral | 10005 | General error
-| moppLibErrorInvalidPin | 10006 | New pin does not apply to rules
-| moppLibErrorPinMatchesVerificationCode | 10007 | New pin must be different from old pin or puk
-| moppLibErrorIncorrectPinLength | 10008 | New pin is too short or too long
-| moppLibErrorPinTooEasy | 10009 | New pin is too easy
-| moppLibErrorPinContainsInvalidCharacters | 10010 | Pin contains invalid characters. Only numbers are allowed
-| moppLibErrorUrlSessionCanceled | 10012 | NSURLErrorCanceled occured when connecting to external service.
-| moppLibErrorXmlParsingError | 10013 | AEXMLDocument loadXml failed to parse data to XML.
-| MoppLibErrorDDSError | 10014 | DigiDoc Service error
-| moppLibErrorPinNotProvided | 10015 | User did not provide pin for action that required authentication
-| moppLibErrorPinBlocked | 10016 | User did not provide pin for action that required authentication
-| moppLibErrorFileNameTooLong | 10017 | File name too long
-| moppLibErrorNoInternetConnection | 10018 | No internet connection
-| moppLibErrorPinMatchesOldCode | 10019 | New pin must be different from old pin or puk
-| moppLibErrorReaderSelectionCanceled | 10020 | User canceled card reader selection
-| moppLibErrorRestrictedApi | 10021 | Restricted API. Some functionality is not available for third-party apps
-
-
-<br><a name="constants_notifications"></a></br>
-## Notifications
-MoppLibConstants.h
-#### Notifications names
-| Name | Description
-| ---- | ----
-| kMoppLibNotificationReaderStatusChanged | Notification to indicate reader status change
-| kMoppLibNotificationRetryCounterChanged | Notification to indicate retry counter change
-
-
-<br><a name="constants_blocks"></a></br>
-## Block type definitions
-MoppLibConstants.h
-
-| Name | Type | Description
-| ------ | ------ | ----
-| DataSuccessBlock | ```void (^)(NSData *responseData);``` | NSData* type object returned on successful operation
-| ObjectSuccessBlock | ```void (^)(NSObject *responseObject);``` | NSObject* type object returned on successful operation
-| FailureBlock | ```void (^)(NSError *error);``` | NSError* type object return upon operation failure
-| CertDataBlock | ```void (^)(MoppLibCertData *certData);``` | MoppLibCertData* type object returned on successful operation
-| PersonalDataBlock | ```void (^)(MoppLibPersonalData *personalData);``` | MoppLibPersonalData* type object returned on successful operation
-| SignatureStatusBlock | ```void (^) (MoppLibContainer *container, NSError *error, NSString *status);``` | Block used for signature status information
-| ContainerBlock | ```void (^)(MoppLibContainer *container);``` | MoppLibContainer* type object returned on successful container operation
-| MobileCreateSignatureResponseBlock | ```void (^)(MoppLibMobileCreateSignatureResponse);``` | Mobile-ID signature response object return on successful Mobile-ID sign operation
-| VoidBlock | ```void (^)(void);``` | Empty callback block called on successful operation
-| EmptySuccessBlock | ```void (^)();``` | Empty callback block called on successful operation
-
 
 
 <br><a name="mobile_id"></a></br>
@@ -843,14 +746,94 @@ MoppLibCardReaderManager.h, @interface MoppLibCardReaderManager
 Smart-card reader status returned from MopplibCardReaderManagerDelegate's moppLibCardReaderStatusDidChange
 
 
+<br><a name="constants"></a></br>
+### <span style="color:#006EB5">Constants and types</span>
+
+<br><a name="constants_signature_status"></a></br>
+## enum MoppLibSignatureStatus
+MoppLibConstants.h
+#### Syntax
+```objectivec
+typedef NS_ENUM(int, MoppLibSignatureStatus)
+```
+#### Parameters
+| Name | Value | Description
+| ------ | ------ | ----
+| Valid | 0 | Signature is valid and equal to a handwritten signature
+| Warning | 1 | Signature is valid but has warnings. Container has a specific feature that usually has arisen accidentally when containers were created.
+| NonQSCD | 2 | The signature is not created by a QSCD
+| Invalid | 3 | Digital signature has been declared invalid
+| UnknownStatus | 4 | Programme was unable to check the validity of the signature at the given moment.
+
+
+<br><a name="constants_errorcode"></a></br>
+## enum MoppLibErrorCode
+MoppLibConstants.h
+#### Syntax
+```objectivec
+typedef NS_ENUM(NSUInteger, MoppLibErrorCode)
+```
+#### Entries
+| Name | Value | Description
+| ------ | ------ | ----
+| moppLibErrorReaderNotFound | 10001 | Reader is not connected to phone
+| moppLibErrorCardNotFound | 10002 | Reader is connected, but card is not detected
+| moppLibErrorCardVersionUnknown | 10003 | Unknown card version
+| moppLibErrorWrongPin | 10004 | Provided pin is wrong
+| moppLibErrorGeneral | 10005 | General error
+| moppLibErrorInvalidPin | 10006 | New pin does not apply to rules
+| moppLibErrorPinMatchesVerificationCode | 10007 | New pin must be different from old pin or puk
+| moppLibErrorIncorrectPinLength | 10008 | New pin is too short or too long
+| moppLibErrorPinTooEasy | 10009 | New pin is too easy
+| moppLibErrorPinContainsInvalidCharacters | 10010 | Pin contains invalid characters. Only numbers are allowed
+| moppLibErrorUrlSessionCanceled | 10012 | NSURLErrorCanceled occured when connecting to external service.
+| moppLibErrorXmlParsingError | 10013 | AEXMLDocument loadXml failed to parse data to XML.
+| MoppLibErrorDDSError | 10014 | DigiDoc Service error
+| moppLibErrorPinNotProvided | 10015 | User did not provide pin for action that required authentication
+| moppLibErrorPinBlocked | 10016 | User did not provide pin for action that required authentication
+| moppLibErrorFileNameTooLong | 10017 | File name too long
+| moppLibErrorNoInternetConnection | 10018 | No internet connection
+| moppLibErrorPinMatchesOldCode | 10019 | New pin must be different from old pin or puk
+| moppLibErrorReaderSelectionCanceled | 10020 | User canceled card reader selection
+| moppLibErrorRestrictedApi | 10021 | Restricted API. Some functionality is not available for third-party apps
+
+
+<br><a name="constants_notifications"></a></br>
+## Notifications
+MoppLibConstants.h
+#### Notifications names
+| Name | Description
+| ---- | ----
+| kMoppLibNotificationReaderStatusChanged | Notification to indicate reader status change
+| kMoppLibNotificationRetryCounterChanged | Notification to indicate retry counter change
+
+
+<br><a name="constants_blocks"></a></br>
+## Block type definitions
+MoppLibConstants.h
+
+| Name | Type | Description
+| ------ | ------ | ----
+| DataSuccessBlock | ```void (^)(NSData *responseData);``` | NSData* type object returned on successful operation
+| ObjectSuccessBlock | ```void (^)(NSObject *responseObject);``` | NSObject* type object returned on successful operation
+| FailureBlock | ```void (^)(NSError *error);``` | NSError* type object return upon operation failure
+| CertDataBlock | ```void (^)(MoppLibCertificateData *certData);``` | MoppLibCertificateData* type object returned on successful operation
+| PersonalDataBlock | ```void (^)(MoppLibPersonalData *personalData);``` | MoppLibPersonalData* type object returned on successful operation
+| SignatureStatusBlock | ```void (^) (MoppLibContainer *container, NSError *error, NSString *status);``` | Block used for signature status information
+| ContainerBlock | ```void (^)(MoppLibContainer *container);``` | MoppLibContainer* type object returned on successful container operation
+| MobileCreateSignatureResponseBlock | ```void (^)(MoppLibMobileCreateSignatureResponse);``` | Mobile-ID signature response object return on successful Mobile-ID sign operation
+| BoolBlock | ```void (^)(BOOL);``` | Block type with ```BOOL``` as a parameter
+| NumberBlock | ```void (^)(NSNumber*)``` | Block type with ```NSNumber*``` as a parameter
+| VoidBlock | ```void (^)(void);``` | Empty callback block
+
 
 <br><a name="response_objects"></a></br>
 ### <span style="color:#006EB5">Response objects</span>
 Objects returned from various MoppLib operations
 
 <br><a name="response_object_certdata"></a></br>
-## MoppLibCertData
-MoppLibCertData.h, @interface MoppLibCertData
+## MoppLibCertificateData
+MoppLibCertificateData.h, @interface MoppLibCertificateData
 #### Properties
 | Name | Type | Description
 | ---- | ---- | ----
