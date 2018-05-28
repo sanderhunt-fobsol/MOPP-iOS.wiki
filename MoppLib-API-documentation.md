@@ -246,7 +246,7 @@ MoppLibContainerActions.h, @interface MoppLibContainerActions
 #### Parameters
 | Parameter | Type | Description
 | ------ | ------ | ----
-| moppSignature | ```MoppLibSignature ``` | Signature to remove from container
+| moppSignature | [```MoppLibSignature ```](#response_object_signature) | Signature to remove from container
 | containerPath | ```NSString*``` | Path to existing container file
 | success | [```ContainerBlock```](#constants_blocks) | Called when signature is successfully removed from container; has ```MoppLibContainer``` object as a parameter
 | failure | [```FailureBlock```](#constants_blocks) | Called when removing signature from container fails; has ```NSError*``` object as parameter for additional error information
@@ -263,7 +263,7 @@ This method removes signature from container
 MoppLibContainerActions.h, @interface MoppLibContainerActions
 #### Syntax
 ```objectivec
-- (void)container:(NSString *)containerPath saveDataFile:(NSString *)fileName to:(NSString *)path success:(void(^)(void))success failure:(FailureBlock)failure;
+- (void)container:(NSString *)containerPath saveDataFile:(NSString *)fileName to:(NSString *)path success:(VoidBlock)success failure:(FailureBlock)failure;
 ```
 #### Parameters
 | Parameter | Type | Description
@@ -271,7 +271,7 @@ MoppLibContainerActions.h, @interface MoppLibContainerActions
 | containerPath | ```NSString*``` | Path to existing container file
 | filename | ```NSString*``` | File name to save data file as
 | path | ```NSString*``` | Folder path to save data file to
-| success | ```void(^)(void))success``` | Called when data file is successfully extracted from container and saved to specified location
+| success | ```VoidBlock``` | Called when data file is successfully extracted from container and saved to specified location
 | failure | [```FailureBlock```](#constants_blocks) | Called when extracting data file from container fails to saving data file to specified location fails; has ```NSError*``` object as parameter for additional error information
 #### Return value
 None
@@ -367,12 +367,12 @@ This method checks if reader is connected
 MoppLibCardActions.h, @interface MoppLibCardActions
 #### Syntax
 ```objectivec
-+ (void)isCardInserted:(void(^)(BOOL)) completion;
++ (void)isCardInserted:(BoolBlock) completion;
 ```
 #### Parameters
 | Parameter | Type | Description
 | ------ | ------ | ----
-| completion | ```void(^)(BOOL)``` | ```YES``` if card is inserted, ```NO ``` otherwise
+| completion | [```BoolBlock```](#constants_blocks) | ```YES``` if card is inserted, ```NO ``` otherwise
 #### Return value
 None
 #### Remarks
@@ -421,12 +421,12 @@ This method provides information about authentication certificate
 MoppLibCardActions.h, @interface MoppLibCardActions
 #### Syntax
 ```objectivec
-+ (void)pin1RetryCountWithSuccess:(void (^)(NSNumber *))success failure:(FailureBlock)failure;
++ (void)pin1RetryCountWithSuccess:(NumberBlock)success failure:(FailureBlock)failure;
 ```
 #### Parameters
 | Parameter | Type | Description
 | ------ | ------ | ----
-| success | (void (^)(NSNumber *)) | Success block returning PIN1 retry count as NSNumber
+| success | [```NumberBlock```](#constants_blocks) | Success block returning PIN1 retry count as NSNumber
 | failure | [```FailureBlock```](#constants_blocks) | Called when something went wrong requesting PIN1 retry count
 #### Return value
 None
@@ -439,12 +439,12 @@ This method provides number of PIN1 attempts left before PIN1 is blocked.
 MoppLibCardActions.h, @interface MoppLibCardActions
 #### Syntax
 ```objectivec
-+ (void)pin1RetryCountWithSuccess:(void (^)(NSNumber *))success failure:(FailureBlock)failure;
++ (void)pin1RetryCountWithSuccess:(NumberBlock)success failure:(FailureBlock)failure;
 ```
 #### Parameters
 | Parameter | Type | Description
 | ------ | ------ | ----
-| success | (void (^)(NSNumber *)) | Success block returning PIN2 retry count as NSNumber
+| success | [```NumberBlock```](#constants_blocks) | Success block returning PIN2 retry count as NSNumber
 | failure | [```FailureBlock```](#constants_blocks) | Called when something went wrong requesting PIN2 retry count
 #### Return value
 None
@@ -458,12 +458,12 @@ This method provides number of PIN2 attempts left before PIN2 is blocked.
 MoppLibCardActions.h, @interface MoppLibCardActions
 #### Syntax
 ```objectivec
-+ (void)pukRetryCountWithSuccess:(void (^)(NSNumber *))success failure:(FailureBlock)failure;
++ (void)pukRetryCountWithSuccess:(NumberBlock)success failure:(FailureBlock)failure;
 ```
 #### Parameters
 | Parameter | Type | Description
 | ------ | ------ | ----
-| success | ```void (^)(NSNumber *)``` | Success block returning PUK retry count as NSNumber
+| success | [```NumberBlock```](#constants_blocks) | Success block returning PUK retry count as NSNumber
 | failure | [```FailureBlock```](#constants_blocks) | Called when something went wrong requesting PUK retry count
 #### Return value
 None
