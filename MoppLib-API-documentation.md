@@ -1,40 +1,40 @@
 * ###### MoppLib API calls and types
-	* [_MoppLib Manager_](#mopplib_manager)
-		* [setup](#manager_setup)
-		* [getMoppLibVersion](#manager_mopplibversion)
-		* [digidocVersion](#manager_digidocversion)
-	* [_Container Actions_](#container_actions)
-		* [getContainer](#container_actions_get_container)
-		* [createContainer](#container_actions_create_container)
-		* [addDataFilesToContainer](#container_actions_add_file)
-		* [removeDataFileFromContainer](#container_actions_remove_file)
-		* [getContainers](#container_actions_getcontainers)
-		* [removeSignature](#container_actions_removesignatures)
-		* [saveDataFile](#container_actions_savedatafile)
-		* [addSignature](#container_actions_addsignature)
-	* [_Card Actions_](#card_actions)
-		* [minimalCardPersonalData](#card_actions_minimaldata)
-		* [cardPersonalData](#card_actions_personaldata)
-		* [isReaderConnected](#card_actions_isreaderconnected)
-		* [signingCert](#card_actions_signingcert)
-		* [authenticationCert](#card_actions_authenticationcert)
-		* [pin1RetryCount](#card_actions_pin1retrycount)
-		* [pin2RetryCount](#card_actions_pin2retrycount)
-		* [pukRetryCount](#card_actions_pukretrycount)
-	* [_Pin Actions_](#pin_actions)
-		* [changePuk](#pin_actions_changepuk)
-		* [changePin1WithPin1](#pin_actions_changepin1withpin1)
-		* [changePin1WithPuk](#pin_actions_changepin1withpuk)
-		* [changePin2WithPin2](#pin_actions_changepin2withpin2)
-		* [changePin2WithPuk](#pin_actions_changepin2withpuk)
-		* [unblockPin1](#pin_actions_unlockpin1)
-		* [unblockPin2](#pin_actions_unlockpin2)
-	* [_Mobile-ID service_](#mobile_id)
-		* [mobileCreateSignature](#mobile_id_create_signature)
+    * [_MoppLib Manager_](#mopplib_manager)
+        * [setup](#manager_setup)
+        * [getMoppLibVersion](#manager_mopplibversion)
+        * [digidocVersion](#manager_digidocversion)
+    * [_Container Actions_](#container_actions)
+        * [getContainer](#container_actions_get_container)
+        * [createContainer](#container_actions_create_container)
+        * [addDataFilesToContainer](#container_actions_add_file)
+        * [removeDataFileFromContainer](#container_actions_remove_file)
+        * [getContainers](#container_actions_getcontainers)
+        * [removeSignature](#container_actions_removesignatures)
+        * [saveDataFile](#container_actions_savedatafile)
+        * [addSignature](#container_actions_addsignature)
+    * [_Card Actions_](#card_actions)
+        * [minimalCardPersonalData](#card_actions_minimaldata)
+        * [cardPersonalData](#card_actions_personaldata)
+        * [isReaderConnected](#card_actions_isreaderconnected)
+        * [signingCert](#card_actions_signingcert)
+        * [authenticationCert](#card_actions_authenticationcert)
+        * [pin1RetryCount](#card_actions_pin1retrycount)
+        * [pin2RetryCount](#card_actions_pin2retrycount)
+        * [pukRetryCount](#card_actions_pukretrycount)
+    * [_Pin Actions_](#pin_actions)
+        * [changePuk](#pin_actions_changepuk)
+        * [changePin1WithPin1](#pin_actions_changepin1withpin1)
+        * [changePin1WithPuk](#pin_actions_changepin1withpuk)
+        * [changePin2WithPin2](#pin_actions_changepin2withpin2)
+        * [changePin2WithPuk](#pin_actions_changepin2withpuk)
+        * [unblockPin1](#pin_actions_unlockpin1)
+        * [unblockPin2](#pin_actions_unlockpin2)
+    * [_Mobile-ID service_](#mobile_id)
+        * [mobileCreateSignature](#mobile_id_create_signature)
         * [cancelMobileSignatureStatusPolling](#mobile_id_cancel_polling)
-	* [_Smart-card Readers Manager_](#readers_manager)
-		* [startDiscoveringReaders](#readers_manager_start)
-		* [stopDiscoveringReaders](#readers_manager_stop)
+    * [_Smart-card Readers Manager_](#readers_manager)
+        * [startDiscoveringReaders](#readers_manager_start)
+        * [stopDiscoveringReaders](#readers_manager_stop)
         * [setDelegate](#readers_manager_set_delegate)
         * [MoppLibCardReaderManagerDelegate protocol](#readers_manager_delegate)
         * [MoppLibCardReaderStatus enum](#readers_manager_reader_status)
@@ -215,7 +215,7 @@ This method removes data file from container
 
 
 
-<br><a name="container_actions_get_containers"></a></br>
+<br><a name="container_actions_getcontainers"></a></br>
 ## getContainers
 
 MoppLibContainerActions.h, @interface MoppLibContainerActions
@@ -235,7 +235,7 @@ This method receives all available containers
 
 
 
-<br><a name="container_actions_remove_signature"></a></br>
+<br><a name="container_actions_removesignatures"></a></br>
 ## removeSignature
 
 MoppLibContainerActions.h, @interface MoppLibContainerActions
@@ -506,7 +506,7 @@ This method changes PUK code from old to new one
 
 
 <br><a name="pin_actions_changepin1withpin1"></a></br>
-## changePin1UsingPin1
+## changePin1WithPin1
 MoppLinPinActions.h, @interface MoppLibPinActions
 #### Syntax
 ```objectivec
@@ -528,7 +528,7 @@ This method changes PIN1 code using old PIN1
 
 
 <br><a name="pin_actions_changepin1withpuk"></a></br>
-## changePin1UsingPuk
+## changePin1WithPuk
 MoppLibPinActions.h, @interface MoppLibPinActions
 #### Syntax
 ```objectivec
@@ -550,7 +550,7 @@ This method changes PIN1 code using PUK code
 
 
 <br><a name="pin_actions_changepin2withpin2"></a></br>
-## changePin2UsingPin2
+## changePin2WithPin2
 MoppLibPinActions.h, @interface MoppLibPinActions
 #### Syntax
 ```objectivec
@@ -572,7 +572,7 @@ This method changes PIN2 code using old PIN2
 
 
 <br><a name="pin_actions_changepin2withpuk"></a></br>
-## changePin2UsingPuk
+## changePin2WithPuk
 MoppLibPinActions.h, @interface MoppLibPinActions
 #### Syntax
 ```objectivec
@@ -688,6 +688,15 @@ typedef NS_ENUM(NSUInteger, MoppLibErrorCode)
 | moppLibErrorReaderSelectionCanceled | 10020 | User canceled card reader selection
 | moppLibErrorRestrictedApi | 10021 | Restricted API. Some functionality is not available for third-party apps
 
+
+<br><a name="constants_notifications"></a></br>
+## Notifications
+MoppLibConstants.h
+#### Notifications names
+| Name | Description
+| ---- | ----
+| kMoppLibNotificationReaderStatusChanged | Notification to indicate reader status change
+| kMoppLibNotificationRetryCounterChanged | Notification to indicate retry counter change
 
 
 <br><a name="constants_blocks"></a></br>
