@@ -839,8 +839,6 @@ MoppLibCertificateData.h, @interface MoppLibCertificateData
 | ---- | ---- | ----
 | isValid | ```BOOL``` | ```YES``` if ceritifcate is valid, ```NO ``` otherwise
 | expiryDate | ```NSDate*``` | Expiry date of certificate
-| usageCount | ```int``` | ???
-| email | ```NSString*``` | ???
 | organization | ```MoppLibCertOrganization``` | Organization of ceritifcate
 #### MoppLibCertOrganization enum
 | Name | Value | Description
@@ -862,17 +860,13 @@ MoppLibPersonalData.h, @interface MoppLibPersonalData
 | surname | ```NSString*``` | Person's surname
 | sex | ```NSString*``` |  Person's sex
 | nationality | ```NSString*``` | Person's nationality
-| birthDate | ```NSString*``` |  | Person's birth date
+| birthDate | ```NSString*``` | Person's birth date
 | personalIdentificationCode | ```NSString*``` |  Personal identification code
 | documentNumber | ```NSString*``` | Document number
 | expiryDate | ```NSString*``` |  Expiration date
-| birthDate | ```NSString*``` | Birth date
 | dateIssued | ```NSString*``` | Date issued
-| residentPermitType | ```NSString*``` | Resident's permit type (???)
-| notes1 | ```NSString*``` |  ???
-| notes2 | ```NSString*``` |  ???
-| notes3 | ```NSString*``` |  ???
-| notes4 | ```NSString*``` |  ???
+| residentPermitType | ```NSString*``` | Type of residence permit
+
 
 <br><a name="response_object_container"></a></br>
 ## MoppLibContainer
