@@ -113,17 +113,19 @@ Status block will be called with updated container when signature is successfull
 
 ## Canceling Mobile-ID status polling
 If you choose to block user actions while Mobile-ID is used for signing, you may want to allow user to cancel signing if it takes too long.
+
+To cancel Mobile-ID status polling use [cancelMobileSignatureStatusPolling](../wiki/API-documentation#mobile_id_cancel_polling) method:
 ```objectivec
 [[MoppLibService sharedInstance] cancelMobileSignatureStatusPolling];
 ```
 
 # Container contents
-MoppLibContainer object gives you basic information about contents of container. If you don't have MoppLibContainer object, you can let MoppLib to create it like this:
+MoppLibContainer object gives you basic information about contents of container. If you don't have MoppLibContainer object, you can let MoppLib to create it with method [openContainer](../wiki/API-documentation#container_actions_open_container) like this:
 ```objectivec
 NSString *containerPath = @"path/to/container.bdoc";
 MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstance];
 
-[sharedInstance getContainerWithPath:containerPath success:^(MoppLibContainer *container) {
+[sharedInstance openContainerWithPath:containerPath success:^(MoppLibContainer *container) {
   // Got container
 } failure:^(NSError *error) {
   NSLog(@"Failed to get container: %@", error);
