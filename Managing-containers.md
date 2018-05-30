@@ -18,7 +18,7 @@ MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstanc
 # Adding and removing files
 Files can be added to existing container or removed, but only if container has not been signed by anyone yet.
 
-Example for adding files:
+To add files to container use [addDataFilesToContainer](../wiki/API-documentation#container_actions_add_file) method:
 ```objectivec
 NSString *containerPath = @"path/to/container.bdoc";
 NSString *filePaths = @[@"path/to/file"];
@@ -31,7 +31,7 @@ MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstanc
 }];
 ```
 
-Example for removing file:
+To remove files from container use [removeDataFileFromContainer](../wiki/API-documentation#container_actions_remove_file) method:
 ```objectivec
 NSString *containerPath = @"path/to/container.bdoc";
 MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstance];
