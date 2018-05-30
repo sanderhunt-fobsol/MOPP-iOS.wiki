@@ -16,7 +16,7 @@ To start with setup, import MoppLib as follows:
 
 Then call setup method:  
 ``` 
-[[MoppLibManager sharedInstance] setupWithSuccess:^{   
+[[MoppLibManager sharedInstance] [setupWithSuccess](../wiki/API-documentation#):^{   
    NSLog(@"Setup is complete!");    
 } andFailure:^(NSError *error) {     
    NSLog(@"There was a problem with setup: %@", error);   
