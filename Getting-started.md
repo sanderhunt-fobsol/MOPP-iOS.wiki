@@ -16,9 +16,9 @@ To start with setup, import MoppLib as follows:
 
 Then call setup method:  
 ``` 
-[[MoppLibManager sharedInstance] [setupWithSuccess](../wiki/API-documentation#):^{   
+[[MoppLibManager sharedInstance] [setupWithSuccess](../wiki/API-documentation#manager_setup):^{   
    NSLog(@"Setup is complete!");    
 } andFailure:^(NSError *error) {     
    NSLog(@"There was a problem with setup: %@", error);   
-}];     
+} usingTestDigiDocService:(BOOL)NO];     
 ```
