@@ -64,9 +64,9 @@ Set the delegate by calling MoppLibCardReaderManager's method setDelegate:
 ```
 where 'self' being the object implementing ```MoppLibCardReaderManagerDelegate protocol```.
 
-ID-card related methods can be used only when state ```CardConnected``` has been returned from ```moppLibCardReaderStatusDidChange``` method.
+ID-card related methods can be used only when state [CardConnected](../wiki/API-documentation#readers_manager_reader_status) has been returned from [moppLibCardReaderStatusDidChange](../wiki/API-documentation#readers_manager_delegate) method.
 
-To add signature with ID-card, use ```addSignature``` method:
+To add signature with ID-card, use [addSignature](../wiki/API-documentation#container_actions_addsignature) method:
 
 ```objectivec
 NSString *containerPath = @"path/to/container.bdoc";
