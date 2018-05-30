@@ -82,6 +82,8 @@ MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstanc
 ## Adding signature with Mobile-ID
 For signing with Mobile-ID, you must provide some data about the person that is providing signature. Id code and phone number are required to verify, that SIM card is allowed to give signature. 
 
+To add signature with Mobile-ID use [mobileCreateSignatureWithContainer](../wiki/API-documentation#mobile_id_create_signature) method:
+
 ```objectivec
 NSString *containerPath = @"path/to/container.bdoc";
 NSString *number = @"+37255555555";
