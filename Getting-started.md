@@ -14,7 +14,7 @@ You're almost done. In order for library to work with containers, it needs to pr
 To start with setup, import MoppLib as follows:  
 `#import <MoppLib/MoppLib.h>`
 
-Then call setup method:  
+Then call [setup](../wiki/API-documentation#manager_setup) method:  
 ```objectivec
 [[MoppLibManager sharedInstance] setupWithSuccess:^{   
    NSLog(@"Setup is complete!");    
