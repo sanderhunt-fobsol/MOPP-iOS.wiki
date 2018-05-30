@@ -1,5 +1,7 @@
 # Creating container
-Before you can sign documents, you need to add them to a container. Use createContainerWithPath:withDataFilePaths:success:failure:. Make sure you include container name and .bdoc or .asice extension in container path.
+Before you can sign documents, you need to add them to a container. <br></br>
+Use [createContainer](../wiki/API-documentation#container_actions_create_container) method. 
+Make sure you include container name and .bdoc or .asice extension in container path.
 
 ```  
 NSString *containerPath = @"path/to/container.bdoc";
