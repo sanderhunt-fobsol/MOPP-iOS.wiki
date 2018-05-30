@@ -49,7 +49,19 @@ Signatures can be added to containers only. Add all documents to container befor
 There are two options for signing - with Mobile-ID or with physical ID card. You should let user choose between those two methods. MoppLib has separate methods for both cases.
 
 ## Adding signature with physical ID card
-For signing with physical id card, user must have a card reader, that they can connect to their device. MoppLib currently supports one card reader ([ACR3901U-S1](http://www.acs.com.hk/en/products/392/acr3901u-s1-secure-bluetooth%C2%AE-contact-card-reader/)). You don't need to worry about creating connection to it. MoppLib will take care of that part for you.
+For signing with physical id card, user must have a card reader, that they can connect to their device. <br></br>
+MoppLib currently supports two card readers:
+* [ACR3901U-S1](http://www.acs.com.hk/en/products/392/acr3901u-s1-secure-bluetooth%C2%AE-contact-card-reader/) 
+* [Feitian iR301](https://www.ftsafe.com/products/reader/iOS_Reader/Specification)
+
+In order to add a signature to the container with ID-card or acquiring ID-card information you must first start discovering supported card readers by using ```startDiscoveringReaders``` method.<br></br>
+When finished working with ID-card related functionality, ```stopDiscoveringReaders``` method should be called.<br></br>
+Use ```MoppLibCardReaderManagerDelegate protocol``` to receive status about the card reader state.
+
+
+ID-card related methods can be used only when state ```CardConnected``` has been returned from ```moppLibCardReaderStatusDidChange``` method.
+
+To add signature with ID-card, use ```addSignature``` method:
 
 ```objectivec
 NSString *containerPath = @"path/to/container.bdoc";
