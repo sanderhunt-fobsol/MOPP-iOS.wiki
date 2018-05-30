@@ -19,7 +19,7 @@ MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstanc
 Files can be added to existing container or removed, but only if container has not been signed by anyone yet.
 
 Example for adding files:
-```
+```objectivec
 NSString *containerPath = @"path/to/container.bdoc";
 NSString *filePaths = @[@"path/to/file"];
 MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstance];
@@ -32,7 +32,7 @@ MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstanc
 ```
 
 Example for removing file:
-```
+```objectivec
 NSString *containerPath = @"path/to/container.bdoc";
 MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstance];
 
@@ -51,7 +51,7 @@ There are two options for signing - with Mobile-ID or with physical ID card. You
 ## Adding signature with physical ID card
 For signing with physical id card, user must have a card reader, that they can connect to their device. MoppLib currently supports one card reader ([ACR3901U-S1](http://www.acs.com.hk/en/products/392/acr3901u-s1-secure-bluetooth%C2%AE-contact-card-reader/)). You don't need to worry about creating connection to it. MoppLib will take care of that part for you.
 
-```
+```objectivec
 NSString *containerPath = @"path/to/container.bdoc";
 MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstance];
 
@@ -65,7 +65,7 @@ MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstanc
 ## Adding signature with Mobile-ID
 For signing with Mobile-ID, you must provide some data about the person that is providing signature. Id code and phone number are required to verify, that SIM card is allowed to give signature. 
 
-```
+```objectivec
 NSString *containerPath = @"path/to/container.bdoc";
 NSString *number = @"+37255555555";
 NSString *idCode = @"47101010033";
@@ -94,13 +94,13 @@ Status block will be called with updated container when signature is successfull
 
 ## Canceling Mobile-ID status polling
 If you choose to block user actions while Mobile-ID is used for signing, you may want to allow user to cancel signing if it takes too long.
-```
+```objectivec
 [[MoppLibService sharedInstance] cancelMobileSignatureStatusPolling];
 ```
 
 # Container contents
 MoppLibContainer object gives you basic information about contents of container. If you don't have MoppLibContainer object, you can let MoppLib to create it like this:
-```
+```objectivec
 NSString *containerPath = @"path/to/container.bdoc";
 MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstance];
 
@@ -113,7 +113,7 @@ MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstanc
 
 MoppLibContainer will give you a list of signatures and file attached to container. If you need to access one of the files in it, you need to export it somewhere where your application has access. 
 
-```
+```objectivec
 NSString *containerPath = @"path/to/container.bdoc";
 NSString *filePath = @"path/to/file/in/container";
 NSString *savePath = @"path/where/to/save";
