@@ -134,6 +134,7 @@ MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstanc
 
 MoppLibContainer will give you a list of signatures and file attached to container. If you need to access one of the files in it, you need to export it somewhere where your application has access. 
 
+To extract data file from container and save it use [saveDataFile](../wiki/API-documentation#container_actions_savedatafile) method:
 ```objectivec
 NSString *containerPath = @"path/to/container.bdoc";
 NSString *filePath = @"path/to/file/in/container";
