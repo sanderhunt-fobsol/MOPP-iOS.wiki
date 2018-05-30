@@ -8,4 +8,4 @@ Check out [Getting started](../wiki/Getting-started) section of this wiki to set
 
 [Managing containers](../wiki/Managing-containers) will teach you all you need to know about creating containers, managing files and signatures in containers.
 
-To learn what you can to with physical ID card, go to [Working with card reader](../wiki/Working-with-card-reader) section.
+To learn what you can to with physical ID card, go to [Working with card reader](../wiki/Working-with-card-readers) section.
