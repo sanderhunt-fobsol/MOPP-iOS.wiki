@@ -54,10 +54,15 @@ MoppLib currently supports two card readers:
 * [ACR3901U-S1](http://www.acs.com.hk/en/products/392/acr3901u-s1-secure-bluetooth%C2%AE-contact-card-reader/) 
 * [Feitian iR301](https://www.ftsafe.com/products/reader/iOS_Reader/Specification)
 
-In order to add a signature to the container with ID-card or acquiring ID-card information you must first start discovering supported card readers by using ```startDiscoveringReaders``` method.<br></br>
-When finished working with ID-card related functionality, ```stopDiscoveringReaders``` method should be called.<br></br>
-Use ```MoppLibCardReaderManagerDelegate protocol``` to receive status about the card reader state.
+In order to add a signature to the container with ID-card or acquiring ID-card information you must first start discovering supported card readers by using [startDiscoveringReaders](../wiki/API-documentation#readers_manager_start) method.<br></br>
+When finished working with ID-card related functionality, [stopDiscoveringReaders](../wiki/API-documentation#readers_manager_stop) method should be called.<br></br>
+Implement [MoppLibCardReaderManagerDelegate](../wiki/API-documentation#readers_manager_delegate) protocol to receive status about the card reader state.
 
+Set the delegate by calling MoppLibCardReaderManager's method setDelegate:
+```objectivec
+[[MoppLibCardReaderManager sharedInstance] setDelegate:self];
+```
+where 'self' being the object implementing ```MoppLibCardReaderManagerDelegate protocol```.
 
 ID-card related methods can be used only when state ```CardConnected``` has been returned from ```moppLibCardReaderStatusDidChange``` method.
 
