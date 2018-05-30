@@ -16,7 +16,7 @@ To start with setup, import MoppLib as follows:
 
 Then call setup method:  
 ```objectivec
-[[MoppLibManager sharedInstance] [setupWithSuccess](../wiki/API-documentation#manager_setup):^{   
+[[MoppLibManager sharedInstance] setupWithSuccess:^{   
    NSLog(@"Setup is complete!");    
 } andFailure:^(NSError *error) {     
    NSLog(@"There was a problem with setup: %@", error);   
