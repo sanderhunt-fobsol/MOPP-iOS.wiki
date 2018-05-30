@@ -3,7 +3,7 @@ Before you can sign documents, you need to add them to a container. <br></br>
 Use [createContainer](../wiki/API-documentation#container_actions_create_container) method. 
 Make sure you include container name and .bdoc or .asice extension in container path.
 
-```  
+```objectivec
 NSString *containerPath = @"path/to/container.bdoc";
 NSString *filePaths = @[@"path/to/file"];
 MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstance];
