@@ -3,7 +3,8 @@ Aside from signing documents with ID card, you can use MoppLib to read data from
 You don't need to worry about handling connections with card reader. MoppLib will do that for you. Whenever you call a method, that needs interaction with card reader, MoppLib will check if it is connected to card reader. When no reader is connected, it will ask user to connect it.
 
 # Supported card readers
-[ACR3901U-S1 Secure Bluetooth® Contact Card Reader](http://www.acs.com.hk/en/products/392/acr3901u-s1-secure-bluetooth%C2%AE-contact-card-reader/)
+* [ACR3901U-S1 Secure Bluetooth® Contact Card Reader](http://www.acs.com.hk/en/products/392/acr3901u-s1-secure-bluetooth%C2%AE-contact-card-reader/) 
+* [Feitian iR301](https://www.ftsafe.com/products/reader/iOS_Reader/Specification)
 
 # Card reader status
 Although MoppLib does most of the work for you, you sometimes might want to check if card reader is already connected.
