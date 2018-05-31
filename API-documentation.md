@@ -16,6 +16,7 @@
         * [minimalCardPersonalData](#card_actions_minimaldata)
         * [cardPersonalData](#card_actions_personaldata)
         * [isReaderConnected](#card_actions_isreaderconnected)
+        * [isCardInserted](#card_actions_iscardinserted)
         * [signingCertificate](#card_actions_signingcert)
         * [authenticationCertificate](#card_actions_authenticationcert)
         * [pin1RetryCount](#card_actions_pin1retrycount)
