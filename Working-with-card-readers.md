@@ -142,7 +142,7 @@ MoppLib provides methods for getting retry counter value from ID card. The numbe
 }];
 ```
 
-MoppLib can also send you notifications when retry counter changes. To get notifications, add observer for kMoppLibNotificationRetryCounterChanged
+MoppLib can also send you notifications when retry counter changes. To get notifications, add observer for [kMoppLibNotificationRetryCounterChanged](../wiki/API-documentation#constants_notifications)
 
 ```objectivec
 - (void)viewDidLoad {
