@@ -1,28 +1,36 @@
 Aside from signing documents with ID card, you can use MoppLib to read data from ID card. 
 
-You don't need to worry about handling connections with card reader. MoppLib will do that for you. Whenever you call a method, that needs interaction with card reader, MoppLib will check if it is connected to card reader. When no reader is connected, it will ask user to connect it.
+Discovering and connecting supported card readers is coordinated by MoppLibCardReadersManager. [startDiscoveringReaders](../wiki/API-documentation#readers_manager_start)
+must be first called to start card readers discovery. Because discovering card readers might be battery-intensive operation, [stopDiscoveringReaders](../wiki/API-documentation#readers_manager_stop) should be called to stop the discovery.
 
 # Supported card readers
 * [ACR3901U-S1 Secure Bluetooth® Contact Card Reader](http://www.acs.com.hk/en/products/392/acr3901u-s1-secure-bluetooth%C2%AE-contact-card-reader/) 
 * [Feitian iR301](https://www.ftsafe.com/products/reader/iOS_Reader/Specification)
 
 # Card reader status
-Although MoppLib does most of the work for you, you sometimes might want to check if card reader is already connected.
+Card reader status is received from [MoppLibCardReaderManagerDelegate](../wiki/API-documentation#readers_manager_delegate)'s ```moppLibCardReaderStatusDidChange ``` method. There is three possible statuses:
+* ```ReaderNotConnected``` - There is no supported card readers discovered
+* ```ReaderConnected``` - Card reader is discovered and successfully connected to the device
+* ```CardConnected``` - Card reader is connected and ID-card is found to be inserted into the reader
 
-`BOOL isConnected = [MoppLibCardActions isReaderConnected]`
+It is also possible to check card reader status from outside the ```MoppLibCardReaderManager``` using [isReaderConnected](../wiki/API-documentation#card_actions_isreaderconnected) method:
 
-When reader is connected, you may also want to know if card is inserted properly in card reader, to provide more information to your user. 
+```objectivec
+BOOL isConnected = [MoppLibCardActions isReaderConnected]
+```
 
-```  
+When reader is connected, you may also want to know if card is inserted properly in card reader, to provide more information to your user using [isCardInserted](../wiki/API-documentation#card_actions_iscardinserted) method: 
+
+```objectivec
 [MoppLibCardActions isCardInserted:^(BOOL isInserted) {
 NSString *result = isInserted ? @"Card is inserted" : @"Card is not found";
     NSLog(@"%@", result);
 }];
 ```
 
-MoppLib can also send you notifications when card status changes. To get notifications, add observer for kMoppLibNotificationReaderStatusChanged
+MoppLib can also send you notifications when card status changes. To get notifications, add observer for [kMoppLibNotificationReaderStatusChanged](../wiki/API-documentation#constants_notifications):
 
-```
+```objectivec
 - (void)viewDidLoad {
   [super viewDidLoad];
   [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(cardStatusChanged) name:kMoppLibNotificationReaderStatusChanged object:nil];
@@ -40,7 +48,7 @@ MoppLib can also send you notifications when card status changes. To get notific
 # Reading public data on card
 You can get some data from ID card, that is publicly available. This includes things like card owner name, birth date, document number etc.
 
-```
+```objectivec
 [MoppLibCardActions cardPersonalDataWithViewController:self success:^(MoppLibPersonalData *personalData) {
   NSLog(@"First name line 1: %@", personalData.firstNameLine1);
   NSLog(@"First name line 2: %@", personalData.firstNameLine2);
@@ -65,7 +73,7 @@ You can get some data from ID card, that is publicly available. This includes th
 
 Reading data from card can be time-consuming. If you don't need all available data, then you can choose to get only the set of most important values.
 
-```  
+```objectivec
 [MoppLibCardActions minimalCardPersonalDataWithViewController:self success:^(MoppLibPersonalData *personalData) {
   NSLog(@"First name line 1: %@", personalData.firstNameLine1);
   NSLog(@"First name line 2: %@", personalData.firstNameLine2);
@@ -84,8 +92,8 @@ Reading data from card can be time-consuming. If you don't need all available da
 # Certificates data
 There are two certificates on ID card - authentication and signing certificate. You can get some basic data like expiry dates from them.
 
-For signing certificate use
-```  
+For signing certificate use [signingCertificate](../wiki/API-documentation#card_actions_signingcert) method:
+```objectivec  
 [MoppLibCardActions signingCertWithViewController:self success:^(MoppLibCertData *data) {
   NSLog(@"Is valid: %d", data.isValid);
   NSLog(@"Expiry date: %@", data.expiryDate);
@@ -96,8 +104,8 @@ For signing certificate use
 }];
 ```
 
-For authentication certificate use
-```  
+For authentication certificate use [authenticationCertificate](../wiki/API-documentation#card_actions_authenticationcert) method:
+```objectivec  
 [MoppLibCardActions authenticationCertWithViewController success:^(MoppLibCertData *data) {
   NSLog(@"Is valid: %d", data.isValid);
   NSLog(@"Expiry date: %@", data.expiryDate);
@@ -114,7 +122,7 @@ PIN and PUK codes can get blocked when invalid code is used for some actions. It
 
 MoppLib provides methods for getting retry counter value from ID card. The number returned represents how many retries user has left for each code. When count reaches 0, then that particular code is blocked and can't be used anymore until user unblocks it. Unblock actions are not available for third-party applications. User will have to use one of RIA DigiDoc applications to unblock.
 
-```  
+```objectivec  
 [MoppLibCardActions pukRetryCountWithViewController:self success:^(NSNumber *count) {
   NSLog(@"PUK retry count: %@", count);
 } failure:^(NSError *error) {
@@ -136,7 +144,7 @@ MoppLib provides methods for getting retry counter value from ID card. The numbe
 
 MoppLib can also send you notifications when retry counter changes. To get notifications, add observer for kMoppLibNotificationRetryCounterChanged
 
-```
+```objectivec
 - (void)viewDidLoad {
   [super viewDidLoad];
   [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(retryCounterChanged) name:kMoppLibNotificationRetryCounterChanged object:nil];
