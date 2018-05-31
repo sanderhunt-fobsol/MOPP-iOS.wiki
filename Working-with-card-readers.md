@@ -151,19 +151,19 @@ MoppLib can also send you notifications when retry counter changes. To get notif
 }
 
 - (void)retryCounterChanged {
-  [MoppLibCardActions pin1RetryCountWithViewController:self success:^(NSNumber *count) {
+  [MoppLibCardActions pin1RetryCountWithSuccess:^(NSNumber *count) {
     NSLog(@"PIN1 counter changed to %@", count);
   } failure:^(NSError *error) {
     NSLog(@"Error %@", error);
   }];
   
-  [MoppLibCardActions pin2RetryCountWithViewController:self success:^(NSNumber *count) {
+  [MoppLibCardActions pin2RetryCountWithSuccess:^(NSNumber *count) {
     NSLog(@"PIN2 counter changed to %@", count);
   } failure:^(NSError *error) {
     NSLog(@"Error %@", error);
   }];
   
-  [MoppLibCardActions pukRetryCountWithViewController:self success:^(NSNumber *count) {
+  [MoppLibCardActions pukRetryCountWithSuccess:^(NSNumber *count) {
     NSLog(@"PUK counter changed to %@", count);
   } failure:^(NSError *error) {
     NSLog(@"Error %@", error);
