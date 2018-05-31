@@ -94,7 +94,7 @@ There are two certificates on ID card - authentication and signing certificate. 
 
 For signing certificate use [signingCertificate](../wiki/API-documentation#card_actions_signingcert) method:
 ```objectivec  
-[MoppLibCardActions signingCertWithViewController:self success:^(MoppLibCertData *data) {
+[MoppLibCardActions signingCertificateWithSuccess:^(MoppLibCertData *data) {
   NSLog(@"Is valid: %d", data.isValid);
   NSLog(@"Expiry date: %@", data.expiryDate);
   NSLog(@"Usage count: %i", data.usageCount);
@@ -106,7 +106,7 @@ For signing certificate use [signingCertificate](../wiki/API-documentation#card_
 
 For authentication certificate use [authenticationCertificate](../wiki/API-documentation#card_actions_authenticationcert) method:
 ```objectivec  
-[MoppLibCardActions authenticationCertWithViewController success:^(MoppLibCertData *data) {
+[MoppLibCardActions authenticationCertificateWithSuccess:^(MoppLibCertData *data) {
   NSLog(@"Is valid: %d", data.isValid);
   NSLog(@"Expiry date: %@", data.expiryDate);
   NSLog(@"Usage count: %i", data.usageCount);
