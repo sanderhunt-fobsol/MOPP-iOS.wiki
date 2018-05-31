@@ -170,3 +170,46 @@ MoppLib can also send you notifications when retry counter changes. To get notif
   }];
 }
 ```
+# Changing and unblocking PIN codes
+With MoppLib it is also possible to change PIN codes in various ways.
+
+Change PIN code using old PIN code is possible with [changePin1WithPin1](../wiki/API-documentation#pin_actions_changepin1withpin1) or [changePin2WithPin2](../wiki/API-documentation#pin_actions_changepin2withpin2) methods:
+```objectivec
+NSString *oldPin1 = "1349";
+NSString *newPin1 = "8861";
+[MoppLibPinActions changePin1To:newPin1 withOldPin1:oldPin1 success:^() {
+  NSLog(@"PIN1 successfully change to %@", newPin1);
+} failure:^(NSError* error) {
+  NSLog(@"An error occured changing PIN1: %@", error);
+}];
+```
+Another way to modify PIN codes is to use PUK code with [changePin1WithPuk](../wiki/API-documentation#pin_actions_changepin1withpuk) or [changePin2WithPuk](../wiki/API-documentation#pin_actions_changepin2withpuk) method:
+```objectivec
+NSString *puk = "123456";
+NSString *newPin1 = "8861";
+[MoppLibPinActions changePin1To:newPin1 withPuk:puk success:^() {
+  NSLog(@"PIN1 successfully changed to %@", newPin1);
+} failure:^(NSError* error) {
+  NSLog(@"An error occured changing PIN1: %@", error);
+}];
+```
+Similarily PUK code can be changed using old PUK code with [changePuk](../wiki/API-documentation#pin_actions_changepuk) method:
+```objectivec
+NSString *oldPuk = "564765";
+NSString *newPuk = "132441";
+[MoppLibPinActions changePukTo:newPuk withOldPuk:oldPuk success:^() {
+  NSLog(@"Old PUK successfully change to %@", newPuk);
+} failure:^(NSError* error) {
+  NSLog(@"An error occured changing PUK: %@", error);
+}];
+```
+Blocked PIN codes can be unblocked using [unblockPin1](../wiki/API-documentation#pin_actions_unlockpin1) or [unblockPin2](../wiki/API-documentation#pin_actions_unlockpin2) methods:
+```objectivec
+NSString *puk = "564765";
+NSString *newPin1 = "3441";
+[MoppLibPinActions unblockPin1WithPuk:puk newPin1:newPin1 success:^() {
+  NSLog(@"PIN1 successfully unblocked");
+} failure:^(NSError* error) {
+  NSLog(@"An error occured unblocking PIN1: %@", error);
+}];
+```
