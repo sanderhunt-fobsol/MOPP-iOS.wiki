@@ -46,10 +46,10 @@ MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstanc
 # Adding and removing signatures
 Signatures can be added to containers only. Add all documents to container before signing it. Additional files can't be added to already signed container. If you still need to add files to signed container, you need to remove all signatures from it first and have all parties sign updated container again.
 
-There are two options for signing - with Mobile-ID or with physical ID card. You should let user choose between those two methods. MoppLib has separate methods for both cases.
+There are two options for signing - with Mobile-ID or with physical ID-card. You should let user choose between those two methods. MoppLib has separate methods for both cases.
 
-## Adding signature with physical ID card
-For signing with physical id card, user must have a card reader, that they can connect to their device. <br></br>
+## Adding signature with physical ID-card
+For signing with physical ID-card, user must have a card reader, that they can connect to their device. <br></br>
 MoppLib currently supports two card readers:
 * [ACR3901U-S1](http://www.acs.com.hk/en/products/392/acr3901u-s1-secure-bluetooth%C2%AE-contact-card-reader/) 
 * [Feitian iR301](https://www.ftsafe.com/products/reader/iOS_Reader/Specification)
