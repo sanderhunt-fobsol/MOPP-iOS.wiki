@@ -8,8 +8,8 @@ must be first called to start card readers discovery. Because discovering card r
 * [Feitian iR301](https://www.ftsafe.com/products/reader/iOS_Reader/Specification)
 
 # Card reader status
-Card reader status is received from [MoppLibCardReaderManagerDelegate](../wiki/API-documentation#readers_manager_delegate)'s ```moppLibCardReaderStatusDidChange ``` method. There is three possible statuses:
-* ```ReaderNotConnected``` - There is no supported card readers discovered
+Card reader status is received from [MoppLibCardReaderManagerDelegate](../wiki/API-documentation#readers_manager_delegate)'s ```moppLibCardReaderStatusDidChange ``` method. There are three possible statuses:
+* ```ReaderNotConnected``` - There are no supported card readers discovered
 * ```ReaderConnected``` - Card reader is discovered and successfully connected to the device
 * ```CardConnected``` - Card reader is connected and ID-card is found to be inserted into the reader
 
