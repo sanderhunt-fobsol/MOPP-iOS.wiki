@@ -1,4 +1,4 @@
-Aside from signing documents with ID card, you can use MoppLib to read data from ID card. 
+Aside from signing documents with ID-card, you can use MoppLib to read data from ID-card. 
 
 Discovering and connecting supported card readers is coordinated by MoppLibCardReadersManager. [startDiscoveringReaders](../wiki/API-documentation#readers_manager_start)
 must be first called to start card readers discovery. Because discovering card readers might be battery-intensive operation, [stopDiscoveringReaders](../wiki/API-documentation#readers_manager_stop) should be called to stop the discovery.
@@ -46,7 +46,7 @@ MoppLib can also send you notifications when card status changes. To get notific
 ```
 
 # Reading public data on card
-You can get some data from ID card, that is publicly available. This includes things like card owner name, birth date, document number etc.
+You can get some data from ID-card, that is publicly available. This includes things like card owner name, birth date, document number etc.
 
 ```objectivec
 [MoppLibCardActions cardPersonalDataWithViewController:self success:^(MoppLibPersonalData *personalData) {
@@ -90,7 +90,7 @@ Reading data from card can be time-consuming. If you don't need all available da
 ```
 
 # Certificates data
-There are two certificates on ID card - authentication and signing certificate. You can get some basic data like expiry dates from them.
+There are two certificates on ID-card - authentication and signing certificate. You can get some basic data like expiry dates from them.
 
 For signing certificate use [signingCertificate](../wiki/API-documentation#card_actions_signingcert) method:
 ```objectivec  
@@ -120,7 +120,7 @@ For authentication certificate use [authenticationCertificate](../wiki/API-docum
 # PIN retry counters
 PIN and PUK codes can get blocked when invalid code is used for some actions. It is important to notify user in that case, so they would know when they have to take action in order to unblock blocked code. It is not possible to continue to use certain functionality, like document signing, when PIN is blocked.
 
-MoppLib provides methods for getting retry counter value from ID card. The number returned represents how many retries user has left for each code. When count reaches 0, then that particular code is blocked and can't be used anymore until user unblocks it. Unblock actions are not available for third-party applications. User will have to use one of RIA DigiDoc applications to unblock.
+MoppLib provides methods for getting retry counter value from ID-card. The number returned represents how many retries user has left for each code. When count reaches 0, then that particular code is blocked and can't be used anymore until user unblocks it. Unblock actions are not available for third-party applications. User will have to use one of RIA DigiDoc applications to unblock.
 
 ```objectivec  
 [MoppLibCardActions pukRetryCountWithViewController:self success:^(NSNumber *count) {
