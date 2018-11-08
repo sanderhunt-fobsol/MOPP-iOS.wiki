@@ -11,3 +11,5 @@ Check out [Getting started](../wiki/Getting-started) section of this wiki to set
 To learn what you can do with physical ID-card, go to [Working with card reader](../wiki/Working-with-card-readers) section.
 
 To get acquainted with all the available functionality, visit [API documentation](../wiki/API-documentation) section.
+
+To see what has changed in different versions of the app, visit [Release notes](../wiki/Release-notes) sections.
