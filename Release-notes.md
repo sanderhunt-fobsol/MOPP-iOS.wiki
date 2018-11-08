@@ -1,4 +1,5 @@
 ### v2.0
+- Support for Elliptic-curve cryptography(ECC) based digital signatures
+- support for Feitian iR301-UL Smart Card Reader
 ### v2.1
-Encryption and decryption of documents with ID-card ([https://www.id.ee/index.php?id=31009](https://www.id.ee/index.php?id=31009)).
-### v2.2
+- Encryption and decryption of documents with ID-card ([https://www.id.ee/index.php?id=31009](https://www.id.ee/index.php?id=31009)).
