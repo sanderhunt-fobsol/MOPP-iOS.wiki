@@ -3,7 +3,7 @@
 - Added support for Elliptic-curve cryptography(ECC) based digital signatures
 - Added support for Feitian iR301-UL Smart Card Reader
 - Upgraded libdigidocpp
-- Added support for EU containers (ASIC-E)
+- Added support for EU containers (ASIC-E, PDF)
 - Improved ID-card management
 - Improved opening and sharing documents
 - Removed UI related code from MoppLib
