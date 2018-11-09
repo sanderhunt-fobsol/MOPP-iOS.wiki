@@ -11,3 +11,5 @@
 - Various bug fixes
 ### Version 2.1
 - Added possibility for encrypting and decrypting documents with ID-card ([https://www.id.ee/index.php?id=31009](https://www.id.ee/index.php?id=31009)).
+- Upgraded libdigidocpp
+- Various bug fixes
