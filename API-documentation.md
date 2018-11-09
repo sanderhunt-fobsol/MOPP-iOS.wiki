@@ -30,6 +30,11 @@
         * [changePin2WithPuk](#pin_actions_changepin2withpuk)
         * [unblockPin1](#pin_actions_unlockpin1)
         * [unblockPin2](#pin_actions_unlockpin2)
+    * [_Crypto Actions_](#crypto_actions)
+        * [searchLdapData](#crypto_actions_searchldap)
+        * [encryptData](#crypto_actions_encryptdata)
+        * [decryptData](#crypto_actions_decryptdata)
+        * [parseCdocInfo](#crypto_actions_parsecdoc)
     * [_Mobile-ID service_](#mobile_id)
         * [mobileCreateSignature](#mobile_id_create_signature)
         * [cancelMobileSignatureStatusPolling](#mobile_id_cancel_polling)
@@ -51,6 +56,9 @@
     * [MoppLibDataFile](#response_object_datafile)
     * [MoppLibSignature](#response_object_signature)
     * [MoppLibMobileCreateSignatureResponse](#response_object_mobilecreatesignatureresponse)
+    * [CdocInfo](#response_object_cdocinfo)
+    * [Addressee](#response_object_addressee)
+    * [CryptoDataFile](#response_object_cryptodatafile)
 
 <br><a name="mopplib_manager"></a></br>
 ### <span style="color:#006EB5">_MoppLib Manager_</span>
@@ -621,6 +629,83 @@ None
 #### Remarks
 This method unblocks PIN2 code using PUK
 
+<br><a name="crypto_actions"></a></br>
+### <span style="color:#006EB5">Crypto Actions</span>
+
+<br><a name="crypto_actions_searchldap"></a></br>
+## searchLdapData
+MoppLibCryptoActions.h, @interface MoppLibCryptoActions
+#### Syntax
+```objectivec
+- (void)searchLdapData:(NSString *)identifier success:(LdapBlock)success failure:(FailureBlock)failure;
+```
+#### Parameters
+| Parameter | Type | Description
+| ------ | ------ | ----
+| identifier | ```NSString*``` | LDAP search request identifier
+| success | ```LdapBlock``` | Called on successful completion of action.
+| failure | ```FailureBlock``` | Block to be called when action fails. Includes error
+#### Return value
+None
+#### Remarks
+This method is used to search ldap data
+
+<br><a name="crypto_actions_encryptdata"></a></br>
+## encryptData
+MoppLibCryptoActions.h, @interface MoppLibCryptoActions
+#### Syntax
+```objectivec
+- (void)encryptData:(NSString *)fullPath withDataFiles:(NSArray*)dataFiles withAddressees:(NSArray*)addressees success:(VoidBlock)success failure:(FailureBlock)failure;
+```
+#### Parameters
+| Parameter | Type | Description
+| ------ | ------ | ----
+| fullPath | ```NSString*``` | Full path of encrypted file
+| dataFiles | ```NSArray*``` | Array of ```CryptoDataFile``` associated with data files to be encrypted
+| addressees | ```NSArray*``` | Array of ```Addressee``` associated with addressees of the encrypted file
+| success | ```VoidBlock``` | Called when file is encrypted successfully
+| failure | ```FailureBlock``` | Called when something went wrong with encryption
+#### Return value
+None
+#### Remarks
+This method is used to encrypt data
+
+<br><a name="crypto_actions_decryptdata"></a></br>
+## decryptData
+MoppLibCryptoActions.h, @interface MoppLibCryptoActions
+#### Syntax
+```objectivec
+- (void)decryptData:(NSString *)fullPath withPin1:(NSString*)pin1 success:(DecryptedDataBlock)success failure:(FailureBlock)failure;
+```
+#### Parameters
+| Parameter | Type | Description
+| ------ | ------ | ----
+| fullPath | ```NSString*``` | Full path of encrypted file
+| pin1 | ```NSString*``` | PIN1 code
+| success | ```DecryptedDataBlock``` | Called when file is decrypted successfully
+| failure | ```FailureBlock``` | Called when something went wrong with decryption
+#### Return value
+None
+#### Remarks
+This method is used to decrypt CDOC
+
+<br><a name="crypto_actions_parsecdoc"></a></br>
+## parseCdocInfo
+MoppLibCryptoActions.h, @interface MoppLibCryptoActions
+#### Syntax
+```objectivec
+- (void)parseCdocInfo:(NSString *)fullPath success:(CdocContainerBlock)success failure:(FailureBlock)failure;
+```
+#### Parameters
+| Parameter | Type | Description
+| ------ | ------ | ----
+| fullPath | ```NSString*``` | Full path of CDOC container
+| success | ```CdocContainerBlock``` | Called when file is parsed successfully
+| failure | ```FailureBlock``` | Called when something went wrong with parsing
+#### Return value
+None
+#### Remarks
+This method is used to parse and get info of CDOC container
 
 <br><a name="mobile_id"></a></br>
 ### <span style="color:#006EB5">Mobile-ID Service</span>
@@ -797,7 +882,8 @@ typedef NS_ENUM(NSUInteger, MoppLibErrorCode)
 | moppLibErrorPinMatchesOldCode | 10019 | New pin must be different from old pin or puk
 | moppLibErrorReaderSelectionCanceled | 10020 | User canceled card reader selection
 | moppLibErrorRestrictedApi | 10021 | Restricted API. Some functionality is not available for third-party apps
-
+| moppLibErrorLdapResponseNotFound | 10022 | Empty Ldap response
+| moppLibErrorDuplicatedFilename | 10023 | Filename already exists in container
 
 <br><a name="constants_notifications"></a></br>
 ## Notifications
@@ -822,6 +908,9 @@ MoppLibConstants.h
 | PersonalDataBlock | ```void (^)(MoppLibPersonalData *personalData);``` | MoppLibPersonalData* type object returned on successful operation
 | SignatureStatusBlock | ```void (^) (MoppLibContainer *container, NSError *error, NSString *status);``` | Block used for signature status information
 | ContainerBlock | ```void (^)(MoppLibContainer *container);``` | MoppLibContainer* type object returned on successful container operation
+| LdapBlock | ```void (^)(NSMutableArray *ldapResponse);```| NSMutableArray* of  ```Addressee``` objects returned on successful operation
+| CdocContainerBlock | ```void (^)(CdocInfo *cdocInfo);```| CdocInfo* type object returned on successful operation
+| DecryptedDataBlock | ```void (^)(NSMutableDictionary *decryptedData);```| NSMutableDictionary* type object returned on successful operation
 | MobileCreateSignatureResponseBlock | ```void (^)(MoppLibMobileCreateSignatureResponse);``` | Mobile-ID signature response object return on successful Mobile-ID sign operation
 | BoolBlock | ```void (^)(BOOL);``` | Block type with ```BOOL``` as a parameter
 | NumberBlock | ```void (^)(NSNumber*)``` | Block type with ```NSNumber*``` as a parameter
@@ -921,3 +1010,34 @@ MoppLibMobileCreateSignatureResponse.h, @interface MoppLibMobileCreateSignatureR
 | challengeId | ```NSString*``` | Mobile-ID challenge ID
 | sessCode | ```NSInteger``` | Session code
 | status | ```NSString*``` | Signature response status
+
+<br><a name="response_object_cdocinfo"></a></br>
+## CdocInfo
+CdocInfo.h, @interface CdocInfo
+#### Properties
+| Name | Type | Description
+| ---- | ---- | ----
+| addressees | ```NSMutableArray<Addressee *>``` | Cdoc container addressees
+| dataFiles | ```NSMutableArray<CryptoDataFile *>``` | Cdoc container data files
+
+<br><a name="response_object_addressee"></a></br>
+## Addressee
+Addressee.h, @interface Addressee
+#### Properties
+| Name | Type | Description
+| ---- | ---- | ----
+| givenName | ```NSString*``` | Given name of addressee
+| surname | ```NSString*``` | Surname of addressee
+| identifier | ```NSString*``` | Identifier of addressee
+| type | ```NSString*``` | Type of addressee certificate
+| cert | ```NSData*``` | Auth certificate of addressee
+| validTo | ```NSDate*``` | Expiration date of addressee auth certificate
+
+<br><a name="response_object_cryptodatafile"></a></br>
+## CryptoDataFile
+CryptoDataFile.h, @interface CryptoDataFile
+#### Properties
+| Name | Type | Description
+| ---- | ---- | ----
+| filename | ```NSString*``` | Filename of data file
+| filePath | ```NSString*``` | File path of data file
