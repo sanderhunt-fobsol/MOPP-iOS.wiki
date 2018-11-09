@@ -8,9 +8,10 @@
 
 
 
-[home]: https://github.com/siimsuu1/MOPP-iOS/wiki/Home
-[getting-started]: https://github.com/siimsuu1/MOPP-iOS/wiki/Getting-started
-[managing-containers]: https://github.com/siimsuu1/MOPP-iOS/wiki/Managing-containers
-[working-with-card-readers]: https://github.com/siimsuu1/MOPP-iOS/wiki/Working-with-card-readers
-[crypto-actions]: https://github.com/siimsuu1/MOPP-iOS/wiki/Crypto-actions
-[api-documentation]: https://github.com/siimsuu1/MOPP-iOS/wiki/API-documentation
+[home]: ../wiki/Home
+[getting-started]: ../wiki/Getting-started
+[managing-containers]: ../wiki/Managing-containers
+[working-with-card-readers]: ../wiki/Working-with-card-readers
+[crypto-actions]: ../wiki/Crypto-actions
+[api-documentation]: ../wiki/API-documentation
+[release-notes]: ../wiki/Release-notes
